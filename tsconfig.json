@@ -2,7 +2,7 @@
   "compilerOptions": {
     /* Base Options: */
     "skipLibCheck": true,
-    "target": "es2022",
+    "target": "esnext",
     "esModuleInterop": true,
     "allowJs": true,
     "resolveJsonModule": true,
@@ -18,7 +18,7 @@
     "noEmit": true,
 
     /* If your code doesn't run in the DOM: */
-    "lib": ["es2022"]
+    "lib": ["esnext"]
   },
   "ts-node": {
     "swc": true
