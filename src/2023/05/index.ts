@@ -1,14 +1,13 @@
 import $ from '../../helpers'
-
-type Triplet = [number, number, number]
+import type { Range, TriCoords } from '../../types'
 
 const createRanges = (group: string) =>
   group
     .split('\n')
     .slice(1)
-    .map(line => $.numbers(line) as Triplet)
+    .map(line => $.numbers(line) as TriCoords)
 
-const convert = (value: number, ranges: Triplet[]) => {
+const convert = (value: number, ranges: TriCoords[]) => {
   const range = ranges
     .sort((a, b) => a[0] - b[0])
     .find(([_, source, length]) => value >= source && value <= source + length)
@@ -16,66 +15,48 @@ const convert = (value: number, ranges: Triplet[]) => {
   return range ? value + range[0] - range[1] : value
 }
 
-class Range {
-  start: number
-  end: number
+class TRange extends $.Range {
   transformed?: boolean
 
   constructor(start: number, end: number, transformed?: boolean) {
-    this.start = start
-    this.end = end
+    super(start, end)
     this.transformed = transformed ?? false
   }
 
-  get length() {
-    return this.end - this.start
-  }
-
-  public getIntersection(range: Range): Range | null {
-    if (this.end <= range.start || this.start >= range.end) {
-      return null
-    }
-
-    return new Range(
-      Math.max(this.start, range.start),
-      Math.min(this.end, range.end)
-    )
-  }
-
-  public subtractIntersection(intersection: Range): Range[] {
-    const result: Range[] = []
+  public subtractIntersection(intersection: Range): TRange[] {
+    const result: TRange[] = []
 
     if (this.start < intersection.start)
-      result.push(new Range(this.start, intersection.start))
+      result.push(new TRange(this.start, intersection.start))
 
     if (this.end > intersection.end)
-      result.push(new Range(intersection.end, this.end))
+      result.push(new TRange(intersection.end, this.end))
 
     return result
   }
 }
 
 class GardenMap {
-  public destination: Range
-  public source: Range
+  public destination: TRange
+  public source: TRange
 
   constructor(destination: number, source: number, length: number) {
-    this.destination = new Range(destination, destination + length)
-    this.source = new Range(source, source + length)
+    this.destination = new TRange(destination, destination + length)
+    this.source = new TRange(source, source + length)
   }
 
   get offset() {
     return this.destination.start - this.source.start
   }
 
-  public transformRange(input: Range): Range[] {
+  public transformRange(input: TRange): TRange[] {
     if (input.transformed) return [input]
 
-    const intersection = this.source.getIntersection(input)
+    const intersection = this.source.intersection(input)
 
     if (!intersection) return [input]
 
-    const transformed = new Range(
+    const transformed = new TRange(
       intersection.start + this.offset,
       intersection.end + this.offset,
       true
@@ -100,23 +81,23 @@ export const run = ([seedGroup, ...rawGroups]: string[], part2 = false) => {
   // so I followed a TypeScript solution found on Reddit.
   // See: https://github.com/burkayanduv/advent-of-code-2023/blob/main/src/d5/p2.ts
   const pairs = $.chunk(seeds, 2)
-  const seedRanges = pairs.map(pair => new Range(pair[0], pair[0] + pair[1]))
+  const seedRanges = pairs.map(pair => new TRange(pair[0], pair[0] + pair[1]))
   const groups = rangeGroups.map(triplets =>
     triplets.map(triplet => new GardenMap(...triplet))
   )
 
-  const resetTransformed = (ranges: Range[]) => {
+  const resetTransformed = (ranges: TRange[]) => {
     for (const range of ranges) range.transformed = false
     return ranges
   }
 
-  const getGroupTransform = (ranges: Range[], group: GardenMap[]) =>
+  const getGroupTransform = (ranges: TRange[], group: GardenMap[]) =>
     group.reduce(
       (acc, map) => acc.flatMap(range => map.transformRange(range)),
       resetTransformed(ranges)
     )
 
-  const getSeedLocation = (ranges: Range[], groups: GardenMap[][]) =>
+  const getSeedLocation = (ranges: TRange[], groups: GardenMap[][]) =>
     groups.reduce(getGroupTransform, ranges)
 
   return Math.min(

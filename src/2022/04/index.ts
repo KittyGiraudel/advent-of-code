@@ -1,24 +1,10 @@
-type Range = [number, number]
+import $ from '../../helpers'
 
-const parseRange = (range: string) => range.split('-').map(Number) as Range
-
-const parseLine = (line: string) => line.split(',').map(parseRange)
-
-const includes = (a: Range, b: Range) => {
-  if (a[0] >= b[0] && a[1] <= b[1]) return true
-  if (b[0] >= a[0] && b[1] <= a[1]) return true
-  return false
-}
-
-const intersects = (a: Range, b: Range) => {
-  if (a[1] >= b[0] && a[0] <= b[1]) return true
-  if (a[0] >= b[1] && a[1] <= b[0]) return true
-  return false
-}
+const parseLine = (line: string) =>
+  line.split(',').map(value => $.Range.from(value as `${number}-${number}`))
 
 export const getInclusions = (lines: string[]) =>
-  lines.map(parseLine).filter(([a, b]) => includes(a, b)).length
+  lines.map(parseLine).filter(([a, b]) => a.within(b) || b.within(a)).length
 
 export const getOverlaps = (lines: string[]) =>
-  lines.map(parseLine).filter(([a, b]) => includes(a, b) || intersects(a, b))
-    .length
+  lines.map(parseLine).filter(([a, b]) => a.overlaps(b)).length
