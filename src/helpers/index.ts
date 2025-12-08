@@ -1,4 +1,5 @@
 import Grid from './Grid'
+import Range from './Range_'
 import applyVector from './applyVector'
 import array from './array'
 import average from './average'
@@ -89,6 +90,7 @@ export default {
   permutations,
   product,
   range,
+  Range,
   readInput,
   replace,
   rotate,

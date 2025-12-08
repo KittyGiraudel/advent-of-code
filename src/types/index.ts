@@ -1,6 +1,9 @@
 export type { SearchCosts, SearchGraph, SearchOutput } from '../helpers/search'
 
 import type GridClass from '../helpers/Grid'
+import type RangeClass from '../helpers/Range_'
+
+export type Range = InstanceType<typeof RangeClass>
 
 export type Grid<T> = InstanceType<typeof GridClass<T>>
 export type Coords = [number, number]
