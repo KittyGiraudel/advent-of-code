@@ -56,7 +56,6 @@ export const run = (input: string[], part2 = false) => {
     const letter = grid.get(points[0])
 
     if (points.length === 1) return 4
-    if (points.length === 1) return 8
 
     return points.reduce(
       (perimeter, point) =>
