@@ -6,7 +6,7 @@ export const run = (input: string[], part2 = false) => {
 
   return input.reduce((counter, line) => {
     const [direction] = line
-    // Note: in a more generic solution, we may want to modulo the offset by the size of our dial 
+    // Note: in a more generic solution, we may want to modulo the offset by the size of our dial
     // here in order to avoid unnecessary rotations. In this case, the numbers are capped between
     // 1 and 100 anyway, so it is not needed.
     let [offset] = $.numbers(line)

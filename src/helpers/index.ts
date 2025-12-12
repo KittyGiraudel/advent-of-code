@@ -10,6 +10,7 @@ import column from './column'
 import combinations from './combinations'
 import countInString from './countInString'
 import dump from './dump'
+import edges from './edges'
 import frequency from './frequency'
 import fromAscii from './fromAscii'
 import gcd from './gcd'
@@ -35,11 +36,13 @@ import pairs from './pairs'
 import permutations from './permutations'
 import product from './product'
 import range from './range'
+import raycast from './raycast'
 import readInput from './readInput'
 import replace from './replace'
 import rotate from './rotate'
 import sample from './sample'
 import search from './search'
+import segmentsIntersect from './segmentsIntersect'
 import shoelace from './shoelace'
 import stringMap from './stringMap'
 import sum from './sum'
@@ -52,6 +55,7 @@ import toPoint from './toPoint'
 import triangular from './triangular'
 import turn from './turn'
 import unique from './unique'
+import z3 from './z3'
 import zip from './zip'
 
 export default {
@@ -66,6 +70,7 @@ export default {
   combinations,
   countInString,
   dump,
+  edges,
   frequency,
   fromAscii,
   gcd,
@@ -91,12 +96,14 @@ export default {
   product,
   range,
   Range,
+  raycast,
   readInput,
   replace,
   rotate,
   match,
   sample,
   search,
+  segmentsIntersect,
   shoelace,
   stringMap,
   sum,
@@ -110,5 +117,6 @@ export default {
   triangular,
   turn,
   unique,
+  z3,
   zip,
 }

@@ -26,7 +26,7 @@ test('Day 08 — Sample', () => {
 984,92,344
 425,690,689
 `)
- 
+
   assert.strictEqual(run(sample, 10), 40)
   assert.strictEqual(run(sample), 25272)
 })

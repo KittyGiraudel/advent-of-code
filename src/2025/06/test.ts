@@ -4,13 +4,16 @@ import { run } from '.'
 import $ from '../../helpers'
 
 test('Day 06 — Sample', () => {
-  const sample = $.sample(`
+  const sample = $.sample(
+    `
 123 328  51 64 
  45 64  387 23 
   6 98  215 314
 *   +   *   +  
-`, { deindent: false })
- 
+`,
+    { deindent: false }
+  )
+
   assert.strictEqual(run(sample), 4277556)
   assert.strictEqual(run(sample, true), 3263827)
 })

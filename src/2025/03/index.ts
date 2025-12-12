@@ -6,7 +6,7 @@ export const run = (input: string[], part2 = false) => {
     let joltage = ''
     let leftmost = 0
 
-    // Iterate until we have a joltage of the expected size. At each iteration, find the highest 
+    // Iterate until we have a joltage of the expected size. At each iteration, find the highest
     // number between the leftmost index we have used, and the rightmost index that still allows for
     // a joltage of the expected size. Shift the leftmost and rightmost index with each iteration.
     while (joltage.length < size) {

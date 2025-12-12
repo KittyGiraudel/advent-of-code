@@ -22,7 +22,7 @@ test('Day 07 — Sample', () => {
 .^.^.^.^.^...^.
 ...............
 `)
- 
+
   assert.strictEqual(run(sample), 21)
   assert.strictEqual(run(sample, true), 40)
 })

@@ -29,8 +29,7 @@ export const run = (input: string[], limit?: number) => {
     if (cA.isDisjointFrom(cB))
       circuits.add(cA.union(cB)), circuits.delete(cA), circuits.delete(cB)
 
-    if (circuits.size === 1)
-      return $.toCoords(a)[0] * $.toCoords(b)[0]
+    if (circuits.size === 1) return $.toCoords(a)[0] * $.toCoords(b)[0]
   }
 
   return $.product(
