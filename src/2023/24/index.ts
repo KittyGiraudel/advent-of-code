@@ -1,4 +1,4 @@
-import { type IntCreation, type Solver, init } from 'z3-solver'
+import { type IntCreation, type Solver, type Context as ContextType, init } from 'z3-solver'
 import $ from '../../helpers'
 import type { TriCoords } from '../../types'
 
@@ -60,15 +60,8 @@ export const run = async (input: string[], part2 = false) => {
   // just don’t have fun with these.
   // See: https://pastebin.com/a6FjzJnj
   if (part2) {
-    const { Context } = await init()
-    // @ts-ignore: There is something off with the typing of the `Context`
-    // constructor (I think because it’s not an actual constructor under the
-    // hood), so I resorted to manually typing some stuff so that the coverage
-    // is better (via `npx type-coverage`). That means having to @ts-ignore a
-    // thing or two though.
-    const ctx = new Context('main')
-    const Int: IntCreation<'main'> = ctx.Int
-    const solver: Solver<'main'> = new ctx.Solver()
+    const { Int, Solver } = await $.z3("2023/24")
+    const solver = new Solver()
     const x = Int.const('x')
     const y = Int.const('y')
     const z = Int.const('z')
@@ -77,16 +70,16 @@ export const run = async (input: string[], part2 = false) => {
     const dz = Int.const('dz')
     const t = paths.map((_, i) => Int.const(`t${i}`))
 
-    paths.forEach(([p, v], i) => {
-      solver.add(t[i].mul(v[0]).add(p[0]).sub(x).sub(t[i].mul(dx)).eq(0))
-      solver.add(t[i].mul(v[1]).add(p[1]).sub(y).sub(t[i].mul(dy)).eq(0))
-      solver.add(t[i].mul(v[2]).add(p[2]).sub(z).sub(t[i].mul(dz)).eq(0))
+    paths.forEach(([pos, vel], i) => {
+      solver.add(t[i].mul(vel[0]).add(pos[0]).sub(x).sub(t[i].mul(dx)).eq(0))
+      solver.add(t[i].mul(vel[1]).add(pos[1]).sub(y).sub(t[i].mul(dy)).eq(0))
+      solver.add(t[i].mul(vel[2]).add(pos[2]).sub(z).sub(t[i].mul(dz)).eq(0))
     })
 
     await solver.check()
-
-    // @ts-ignore
-    return Number(solver.model().eval(x.add(y).add(z)).value())
+    
+    const model = solver.model()
+    return +model.get(x) + +model.get(y) + +model.get(z)
   }
 
   return pairs.filter(checkIntersection).length
