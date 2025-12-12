@@ -21,7 +21,7 @@ export const run = (input: string[], cap: number, part2 = false) => {
 
   if (part2) {
     // Preserving my original answer for posterity, which works fine but takes
-    // 7 seconds. The binary search, as suggestedeon Reddit, is nearly instant-
+    // 7 seconds. The binary search, as suggested on Reddit, is nearly instant-
     // aneous (and also smarter as it would scale well on large inputs, where
     // my solution wouldn’t).
     //

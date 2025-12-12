@@ -78,7 +78,7 @@ export const run = (input: string[], part2 = false) => {
     // equation, we start by checking whether the result is a multiple of that
     // last value. If it’s not, then there is no way that equation works. If it
     // is, we can continue unfolding by reducing our target, and dropping that
-    // last value  from our array of values, and go deeper.
+    // last value from our array of values, and go deeper.
     if (result % last === 0 && canObtain(Math.floor(result / last), rest))
       return true
 

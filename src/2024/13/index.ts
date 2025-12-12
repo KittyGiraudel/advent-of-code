@@ -12,7 +12,7 @@ export const run = (input: string[], part2 = false) => {
   })
 
   // Like an oblivious idiot, I solved part 1 with GBFS. Of course, this is
-  // undoable for part 2. At this point, I knew I wouldn’t be able to sovle it
+  // undoable for part 2. At this point, I knew I wouldn’t be able to solve it
   // since this is a math problem (linear equation specifically), and math ain’t
   // my strong suit. I found a good explanation of the solution on Reddit, which
   // makes total sense (although I couldn’t come up with it myself).
