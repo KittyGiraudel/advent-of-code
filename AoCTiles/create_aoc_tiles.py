@@ -117,25 +117,36 @@ def find_recursive_solution_files(directory: Path) -> list[Path]:
     return solution_paths
 
 def parse_leaderboard(leaderboard_path: Path) -> dict[int, DayScores]:
+    """Parse a personal leaderboard page.
+
+    Through 2024 a day row is time/rank/score for one or both parts.
+    From 2025 on, the page only lists each part's completion time.
+    """
     no_stars = "You haven't collected any stars... yet."
-    start = '<span class="leaderboard-daydesc-both"> *Time *Rank *Score</span>\n'
-    end = "</pre>"
     with open(leaderboard_path) as file:
         html = file.read()
-        if no_stars in html:
-            return {}
-        matches = re.findall(rf"{start}(.*?){end}", html, re.DOTALL | re.MULTILINE)
-        assert len(matches) == 1, f"Found {'no' if len(matches) == 0 else 'more than one'} leaderboard?!"
-        table_rows = matches[0].strip().split("\n")
-        leaderboard = {}
-        for line in table_rows:
-            day, *scores = re.split(r"\s+", line.strip())
-            # replace "-" with None to be able to handle the data later, like if no score existed for the day
-            scores = [s if s != "-" else None for s in scores]
-            assert len(scores) in (
-                3, 6), f"Number scores for {day=} ({scores}) are not 3 or 6."
+    if no_stars in html:
+        return {}
+    matches = re.findall(r"<pre>(.*?)</pre>", html, re.DOTALL | re.MULTILINE)
+    assert len(matches) == 1, f"Found {'no' if len(matches) == 0 else 'more than one'} leaderboard?!"
+    table = re.sub(r"<[^>]+>", "", matches[0])
+    leaderboard = {}
+    for line in table.split("\n"):
+        cells = re.split(r"\s+", line.strip())
+        if not cells or not cells[0].isdigit():
+            continue
+        day, *scores = cells
+        # "-" marks a part that has not been completed yet.
+        scores = [s if s != "-" else None for s in scores]
+        if len(scores) in (3, 6):
             leaderboard[int(day)] = DayScores(*scores)
-        return leaderboard
+        elif len(scores) in (1, 2):
+            time1 = scores[0]
+            time2 = scores[1] if len(scores) == 2 else None
+            leaderboard[int(day)] = DayScores(time1, None, None, time2)
+        else:
+            raise AssertionError(f"Number of scores for {day=} ({scores}) is not 1, 2, 3, or 6.")
+    return leaderboard
 
 def request_leaderboard(year: int) -> dict[int, DayScores]:
     leaderboard_path = CACHE_DIR / f"leaderboard{year}.html"
@@ -287,8 +298,8 @@ def handle_day(day: int, year: int, solutions: list[str], html: HTML, day_scores
     day_graphic_path = day_graphic_path.relative_to(AOC_DIR)
     with html.tag("a", href=str(solution_link)):
         alt = f"Day {day} {year}: "
-        if (day_scores is not None and day_scores.rank1 != None):
-            alt += "Complete" if day_scores.rank2 != None else "Partially complete"
+        if day_scores is not None and day_scores.time1 is not None:
+            alt += "Complete" if day_scores.time2 is not None else "Partially complete"
         else:
             alt += "Incomplete"
         html.tag("img", closing=False, src=str(day_graphic_path), alt=alt, width=TILE_WIDTH_PX)

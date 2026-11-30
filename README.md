@@ -2,7 +2,46 @@
 
 <!-- AOC TILES BEGIN -->
 <h1 align="center">
-  2024 - 43 ⭐
+  2025 - 24 ⭐
+</h1>
+<a href="src/2025/01/index.ts">
+  <img src="Media/2025/01.png" alt="Day 1 2025: Complete" width="161px">
+</a>
+<a href="src/2025/02/index.ts">
+  <img src="Media/2025/02.png" alt="Day 2 2025: Complete" width="161px">
+</a>
+<a href="src/2025/03/index.ts">
+  <img src="Media/2025/03.png" alt="Day 3 2025: Complete" width="161px">
+</a>
+<a href="src/2025/04/index.ts">
+  <img src="Media/2025/04.png" alt="Day 4 2025: Complete" width="161px">
+</a>
+<a href="src/2025/05/index.ts">
+  <img src="Media/2025/05.png" alt="Day 5 2025: Complete" width="161px">
+</a>
+<a href="src/2025/06/index.ts">
+  <img src="Media/2025/06.png" alt="Day 6 2025: Complete" width="161px">
+</a>
+<a href="src/2025/07/index.ts">
+  <img src="Media/2025/07.png" alt="Day 7 2025: Complete" width="161px">
+</a>
+<a href="src/2025/08/index.ts">
+  <img src="Media/2025/08.png" alt="Day 8 2025: Complete" width="161px">
+</a>
+<a href="src/2025/09/index.ts">
+  <img src="Media/2025/09.png" alt="Day 9 2025: Complete" width="161px">
+</a>
+<a href="src/2025/10/index.ts">
+  <img src="Media/2025/10.png" alt="Day 10 2025: Complete" width="161px">
+</a>
+<a href="src/2025/11/index.ts">
+  <img src="Media/2025/11.png" alt="Day 11 2025: Complete" width="161px">
+</a>
+<a href="src/2025/12/index.ts">
+  <img src="Media/2025/12.png" alt="Day 12 2025: Complete" width="161px">
+</a>
+<h1 align="center">
+  2024 - 47 ⭐
 </h1>
 <a href="src/2024/01/index.ts">
   <img src="Media/2024/01.png" alt="Day 1 2024: Complete" width="161px">
@@ -64,8 +103,17 @@
 <a href="src/2024/20/index.ts">
   <img src="Media/2024/20.png" alt="Day 20 2024: Complete" width="161px">
 </a>
+<a href="src/2024/21/index.ts">
+  <img src="Media/2024/21.png" alt="Day 21 2024: Complete" width="161px">
+</a>
+<a href="src/2024/22/index.ts">
+  <img src="Media/2024/22.png" alt="Day 22 2024: Complete" width="161px">
+</a>
 <a href="src/2024/23/index.ts">
   <img src="Media/2024/23.png" alt="Day 23 2024: Complete" width="161px">
+</a>
+<a href="None">
+  <img src="Media/2024/24.png" alt="Day 24 2024: Incomplete" width="161px">
 </a>
 <a href="src/2024/25/index.ts">
   <img src="Media/2024/25.png" alt="Day 25 2024: Partially complete" width="161px">
