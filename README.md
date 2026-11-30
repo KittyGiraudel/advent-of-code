@@ -827,6 +827,6 @@
 ```
 brew install git-crypt
 git-crypt unlock ./aoc-gitcrypt.key
-nvm use 22
+nvm use 26
 npm i
 ```
