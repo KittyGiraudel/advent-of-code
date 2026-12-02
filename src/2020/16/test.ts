@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { getScanningErrorRate, getTicketValue, parseInput } from '.'
 import $ from '../../helpers'
+import { getScanningErrorRate, getTicketValue, parseInput } from '.'
 
 test('Day 16 — Sample', () => {
   const example = $.sample(

@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { getChainValue, play, serializeChain } from '.'
 import $ from '../../helpers'
+import { getChainValue, play, serializeChain } from '.'
 
 test('Day 23 — Sample', () => {
   const sample = '389125467'.split('').map(Number)

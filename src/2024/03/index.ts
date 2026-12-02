@@ -12,7 +12,7 @@ const resolve =
   }
 
 export const run = (input: string[], part2 = false) => {
-  const re = /(mul\(\d{1,3},\d{1,3}\))|(do\(\))|(don\'t\(\))/g
+  const re = /(mul\(\d{1,3},\d{1,3}\))|(do\(\))|(don't\(\))/g
   const acc = { enabled: true, tokens: [] }
   const tokens = Array.from(input.join('\n').match(re) ?? [])
 

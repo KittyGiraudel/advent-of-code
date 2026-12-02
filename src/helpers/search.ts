@@ -31,7 +31,7 @@ const isEmpty = <T>(frontier: Frontier<T>) =>
   frontier instanceof PriorityQueue ? frontier.isEmpty() : frontier.length === 0
 
 const pop = <T>(frontier: Frontier<T>) =>
-  frontier instanceof PriorityQueue ? frontier.pop()[0] : frontier.pop()
+  frontier instanceof PriorityQueue ? frontier.pop()?.[0] : frontier.pop()
 
 const _core = <T>(
   handler: (curr: T) => (next: T) => void,

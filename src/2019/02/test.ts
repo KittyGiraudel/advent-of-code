@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
 import $ from '../../helpers'
-import { Intcode, findInitParams } from './'
+import { findInitParams, Intcode } from './'
 
 test('Day 02 — Sample', () => {
   assert.strictEqual(new Intcode('1,0,0,0,99').run(), 2)

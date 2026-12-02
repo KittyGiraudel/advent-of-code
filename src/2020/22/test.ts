@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { fightRecursive, getGameScore } from '.'
 import $ from '../../helpers'
+import { fightRecursive, getGameScore } from '.'
 
 test('Day 22 — Sample', () => {
   const example = $.sample(

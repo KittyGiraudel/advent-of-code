@@ -45,7 +45,7 @@ function raycast(edges: [Coords, Coords][], edgeInside = true) {
           // Case 1: xIntersect < Px
           //   |       ← edge crossing
           //   | P──→  ← ray from point P going right
-          // Case 2: xIntersect == Px 
+          // Case 2: xIntersect == Px
           //   |       ← edge crossing
           //   P────→  ← ray from point P going right
           // Case 3: xIntersect > Px

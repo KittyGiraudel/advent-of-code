@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { navigateLoose, navigateStrict } from '.'
 import $ from '../../helpers'
+import { navigateLoose, navigateStrict } from '.'
 
 test('Day 12 — Sample', () => {
   assert.strictEqual(navigateLoose('F10,N3,F7,R90,F11'.split(',')), 25)

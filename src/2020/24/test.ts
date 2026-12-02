@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { gameOfLife } from '.'
 import $ from '../../helpers'
+import { gameOfLife } from '.'
 
 test('Day 24 — Sample', () => {
   const example = $.sample(`

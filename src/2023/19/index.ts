@@ -43,8 +43,8 @@ const buildEquation = (input: string) => {
             .replace(/A/g, 'true')
             .replace(/R/g, 'false')
             // Improve spacing
-            .replace(/\</g, ' < ')
-            .replace(/\>/g, ' > ')
+            .replace(/</g, ' < ')
+            .replace(/>/g, ' > ')
         ),
       }
     })

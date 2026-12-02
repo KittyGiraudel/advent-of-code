@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { getEncryptionKey } from '.'
 import $ from '../../helpers'
+import { getEncryptionKey } from '.'
 
 test('Day 25 — Sample', () => {
   assert.strictEqual(getEncryptionKey(5_764_801, 17_807_724), 14_897_079)

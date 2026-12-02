@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { gameOfLife } from '.'
 import $ from '../../helpers'
+import { gameOfLife } from '.'
 
 const cycles = 6
 

@@ -1,4 +1,3 @@
-import { type IntCreation, type Solver, type Context as ContextType, init } from 'z3-solver'
 import $ from '../../helpers'
 import type { TriCoords } from '../../types'
 
@@ -60,7 +59,7 @@ export const run = async (input: string[], part2 = false) => {
   // just don’t have fun with these.
   // See: https://pastebin.com/a6FjzJnj
   if (part2) {
-    const { Int, Solver } = await $.z3("2023/24")
+    const { Int, Solver } = await $.z3('2023/24')
     const solver = new Solver()
     const x = Int.const('x')
     const y = Int.const('y')
@@ -77,7 +76,7 @@ export const run = async (input: string[], part2 = false) => {
     })
 
     await solver.check()
-    
+
     const model = solver.model()
     return +model.get(x) + +model.get(y) + +model.get(z)
   }

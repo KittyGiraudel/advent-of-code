@@ -10,7 +10,11 @@ export const run = (input: string[], part2 = false) => {
     return acc
   }, {})
 
-  const countPaths = (current: string, hasDac: boolean, hasFft: boolean): number => {
+  const countPaths = (
+    current: string,
+    hasDac: boolean,
+    hasFft: boolean
+  ): number => {
     const nextHasDac = hasDac || current === 'dac'
     const nextHasFft = hasFft || current === 'fft'
 
@@ -21,9 +25,11 @@ export const run = (input: string[], part2 = false) => {
       cache.set(key, +(nextHasDac && nextHasFft))
       return +(nextHasDac && nextHasFft)
     }
-  
-    const count = map[current]
-      .reduce((acc, next) => acc + countPaths(next, nextHasDac, nextHasFft), 0)
+
+    const count = map[current].reduce(
+      (acc, next) => acc + countPaths(next, nextHasDac, nextHasFft),
+      0
+    )
     cache.set(key, count)
 
     return count

@@ -38,7 +38,7 @@ const createGraph = (grid: Grid<string>, part2 = false) => {
   // connecting them with their neighbors.
   // https://gist.github.com/qwewqa/00d8272766c2945f4aa965ea36dba7f5
   if (part2) {
-    let entry: Entries<typeof edges>[number] | undefined = undefined
+    let entry: Entries<typeof edges>[number] | undefined
 
     while (
       (entry = (Object.entries(edges) as Entries<typeof edges>).find(
