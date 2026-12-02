@@ -2,6 +2,12 @@
 
 <!-- AOC TILES BEGIN -->
 <h1 align="center">
+  2026 - 2 ⭐
+</h1>
+<a href="src/2026/01/index.ts">
+  <img src="Media/2026/01.png" alt="Day 1 2026: Complete" width="161px">
+</a>
+<h1 align="center">
   2025 - 24 ⭐
 </h1>
 <a href="src/2025/01/index.ts">

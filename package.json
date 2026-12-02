@@ -2,7 +2,7 @@
   "type": "module",
   "scripts": {
     "test": "tsx --test-reporter spec --test",
-    "tiles": "rm -rf AoCTiles/.aoc_tiles_cache && .venv/bin/python AoCTiles/create_aoc_tiles.py",
+    "tiles": "rm -rf AoCTiles/.aoc_tiles_cache && tsx AoCTiles/create_aoc_tiles.ts",
     "check": "tsc && biome check --write --unsafe",
     "exec": "tsx",
     "coverage": "type-coverage --detail --strict --ignore-files=test.ts"
@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
+    "@napi-rs/canvas": "^1.2.1",
     "@swc/core": "^1.16.22",
     "@types/node": "^26.6.11",
     "ts-node": "^10.9.2",
