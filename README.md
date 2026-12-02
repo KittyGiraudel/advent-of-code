@@ -2,10 +2,13 @@
 
 <!-- AOC TILES BEGIN -->
 <h1 align="center">
-  2026 - 2 ⭐
+  2026 - 4 ⭐
 </h1>
 <a href="src/2026/01/index.ts">
   <img src="Media/2026/01.png" alt="Day 1 2026: Complete" width="161px">
+</a>
+<a href="src/2026/02/index.ts">
+  <img src="Media/2026/02.png" alt="Day 2 2026: Complete" width="161px">
 </a>
 <h1 align="center">
   2025 - 24 ⭐
@@ -109,10 +112,10 @@
 <a href="src/2024/20/index.ts">
   <img src="Media/2024/20.png" alt="Day 20 2024: Complete" width="161px">
 </a>
-<a href="src/2024/21/index.ts">
+<a href="None">
   <img src="Media/2024/21.png" alt="Day 21 2024: Complete" width="161px">
 </a>
-<a href="src/2024/22/index.ts">
+<a href="None">
   <img src="Media/2024/22.png" alt="Day 22 2024: Complete" width="161px">
 </a>
 <a href="src/2024/23/index.ts">
