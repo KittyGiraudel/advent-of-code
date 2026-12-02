@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { get } from '.'
 import $ from '../../helpers'
+import { get } from '.'
 
 test('Day 15 — Sample', () => {
   assert.strictEqual(get([0, 3, 6], 2020), 436)

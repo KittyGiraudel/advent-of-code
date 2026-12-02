@@ -100,9 +100,9 @@ class Fight {
   boss: Unit
 
   constructor(player: number[], boss: number[]) {
-    // @ts-ignore
+    // @ts-expect-error
     this.player = new Unit(...player)
-    // @ts-ignore
+    // @ts-expect-error
     this.boss = new Unit(...boss)
   }
 

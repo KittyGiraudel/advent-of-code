@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { run } from '.'
 import $ from '../../helpers'
+import { run } from '.'
 
 test('Day 10 — Sample', async () => {
   const sample = $.sample(`

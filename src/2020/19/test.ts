@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { count } from '.'
 import $ from '../../helpers'
+import { count } from '.'
 
 const PATCH = {
   '8: 42': '8: 42 | 42 8',

@@ -22,7 +22,7 @@ const guessLoopSize = (subject: number, expected: number) => {
 // @param subject - Subject
 // @param loopSize - loopSize
 const getKey = (subject: number, loopSize: number) => {
-  let key: number | undefined = undefined
+  let key: number | undefined
 
   for (let i = 0; i < loopSize; i++) key = transform(subject, key)
 

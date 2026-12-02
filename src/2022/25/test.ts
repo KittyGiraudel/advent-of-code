@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { snafu, unsnafu } from '.'
 import $ from '../../helpers'
+import { snafu, unsnafu } from '.'
 
 test('Day 25 — Sample', () => {
   const sample = $.sample(`

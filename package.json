@@ -11,16 +11,17 @@
     "node": "26"
   },
   "dependencies": {
-    "@datastructures-js/priority-queue": "^6.3.1",
+    "@datastructures-js/priority-queue": "^6.4.0",
     "circularray": "^0.2.2",
-    "z3-solver": "^4.13.0"
+    "z3-solver": "^5.4.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "1.8.3",
-    "@swc/core": "^1.7.2",
+    "@biomejs/biome": "2.6.9",
+    "@swc/core": "^1.16.22",
+    "@types/node": "^26.6.11",
     "ts-node": "^10.9.2",
-    "tsx": "^4.16.2",
-    "type-coverage": "^2.29.1",
-    "typescript": "^5.5.4"
+    "tsx": "^4.23.15",
+    "type-coverage": "^2.31.2",
+    "typescript": "^6.0.3"
   }
 }

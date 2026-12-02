@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { computeLoose, computeStrict } from '.'
 import $ from '../../helpers'
+import { computeLoose, computeStrict } from '.'
 
 test('Day 18 — Sample', () => {
   assert.strictEqual(computeLoose('1 + (2 * 3) + (4 * (5 + 6))'), 51)

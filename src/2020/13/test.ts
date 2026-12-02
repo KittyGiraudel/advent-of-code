@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { getEarliestTimestamp, getNextDeparture } from '.'
 import $ from '../../helpers'
+import { getEarliestTimestamp, getNextDeparture } from '.'
 
 test('Day 13 — Sample', () => {
   assert.strictEqual(

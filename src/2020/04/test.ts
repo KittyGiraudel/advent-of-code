@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { VALIDATORS, isValidLoose, isValidStrict } from '.'
 import $ from '../../helpers'
+import { isValidLoose, isValidStrict, VALIDATORS } from '.'
 
 test('Day 04 — Sample', () => {
   assert.strictEqual(

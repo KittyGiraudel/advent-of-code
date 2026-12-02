@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import test from 'node:test'
-import { countAllergenFreeOccurrences, getCanonicalDangerousList } from '.'
 import $ from '../../helpers'
+import { countAllergenFreeOccurrences, getCanonicalDangerousList } from '.'
 
 test('Day 21 — Sample', () => {
   const example = $.sample(`
