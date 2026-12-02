@@ -4,6 +4,5 @@ node_modules
 *.log
 session.cookie
 AoCTiles/.aoc_tiles_cache
-AoCTiles/__pycache__
 aoc-gitcrypt.key
 .type-coverage
