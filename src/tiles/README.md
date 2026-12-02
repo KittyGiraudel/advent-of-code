@@ -1,6 +1,6 @@
 # AoC Tiles
 
-Generates the day images in `Media/` and the tile grid in `README.md`.
+Generates the day images in `images/` and the tile grid in `README.md`.
 
 Originally [LiquidFun/aoc_tiles](https://github.com/LiquidFun/aoc_tiles), ported to TypeScript. Run it with:
 

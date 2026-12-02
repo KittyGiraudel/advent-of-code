@@ -2,7 +2,7 @@
   "type": "module",
   "scripts": {
     "test": "tsx --test-reporter spec --test",
-    "tiles": "rm -rf AoCTiles/.aoc_tiles_cache && tsx AoCTiles/create_aoc_tiles.ts",
+    "tiles": "rm -rf src/tiles/.cache && tsx src/tiles/generate.ts",
     "check": "tsc && biome check --write --unsafe",
     "exec": "tsx",
     "coverage": "type-coverage --detail --strict --ignore-files=test.ts"

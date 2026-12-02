@@ -1,8 +1,7 @@
-// Generates the README tile grid and the day images in Media/.
+// Generates the README tile grid and the day images in images/.
 // Port of https://github.com/LiquidFun/aoc_tiles. Wide lines follow Pillow's
 // polygon fill so the check marks and crosses match the previous tiles.
 
-import { createCanvas, GlobalFonts, ImageData } from '@napi-rs/canvas'
 import {
   existsSync,
   mkdirSync,
@@ -12,13 +11,14 @@ import {
 } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { createCanvas, GlobalFonts, ImageData } from '@napi-rs/canvas'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
-const aocDir = path.resolve(scriptDir, '..')
-const imageDir = path.join(aocDir, 'Media')
+const aocDir = path.resolve(scriptDir, '../..')
+const imageDir = path.join(scriptDir, 'images')
 const readmePath = path.join(aocDir, 'README.md')
 const sessionCookiePath = path.join(aocDir, 'session.cookie')
-const cacheDir = path.join(scriptDir, '.aoc_tiles_cache')
+const cacheDir = path.join(scriptDir, '.cache')
 
 const createAllDays = false
 const showCheckmarkInsteadOfTimeRank = true
@@ -38,8 +38,7 @@ const mainFont = 'Paytone One'
 const monoFont = 'Source Code Pro'
 const personalLeaderboardUrl =
   'https://adventofcode.com/{year}/leaderboard/self'
-const userAgent =
-  'https://github.com/LiquidFun/adventofcode by Brutenis Gliwa'
+const userAgent = 'https://github.com/LiquidFun/adventofcode by Kitty Giraudel'
 const tilesBegin = '<!-- AOC TILES BEGIN -->'
 const tilesEnd = '<!-- AOC TILES END -->'
 
@@ -99,7 +98,10 @@ const fontTable = (data: Buffer, tag: string) => {
 
 // Pillow anchors text on FreeType's pixel-ceiled ascender, which is not the
 // same y as Skia's font bounding box.
-const ascenderCache = new Map<string, { unitsPerEm: number; ascender: number }>()
+const ascenderCache = new Map<
+  string,
+  { unitsPerEm: number; ascender: number }
+>()
 
 const fontAscender = (file: string) => {
   const cached = ascenderCache.get(file)
@@ -464,7 +466,15 @@ export const renderDayTile = (
       }
       drawLabel(pixels, 'time', 105, 25 + y, 10, monoFont, monoFontPath)
       drawLabel(pixels, 'rank', 105, 35 + y, 10, monoFont, monoFontPath)
-      drawLabel(pixels, formatTime(time), 143, 3 + y, 18, monoFont, monoFontPath)
+      drawLabel(
+        pixels,
+        formatTime(time),
+        143,
+        3 + y,
+        18,
+        monoFont,
+        monoFontPath
+      )
       drawLabel(
         pixels,
         `${rank ?? 'None'}`.padStart(6, ' '),
@@ -518,7 +528,9 @@ const solutionPathsByYear = () => {
         path.join(aocDir, 'src', yearName, dayName)
       )
         .sort()
-        .map(solution => path.relative(aocDir, solution).split(path.sep).join('/'))
+        .map(solution =>
+          path.relative(aocDir, solution).split(path.sep).join('/')
+        )
       days.set(Number(dayName), solutions)
     }
     years.set(Number(yearName), days)
@@ -567,7 +579,10 @@ export const parseLeaderboard = (html: string) => {
         )
       )
     } else if (scores.length === 1 || scores.length === 2) {
-      leaderboard.set(day, emptyScores(scores[0] ?? null, null, null, scores[1] ?? null))
+      leaderboard.set(
+        day,
+        emptyScores(scores[0] ?? null, null, null, scores[1] ?? null)
+      )
     } else {
       throw new Error(
         `Number of scores for day ${day} (${scores.join(', ')}) is not 1, 2, 3, or 6.`
@@ -607,7 +622,9 @@ const requestLeaderboard = async (year: number) => {
   mkdirSync(cacheDir, { recursive: true })
   writeFileSync(cachePath, html)
   if (!response.ok) {
-    throw new Error(`Leaderboard request for ${year} failed (${response.status})`)
+    throw new Error(
+      `Leaderboard request for ${year} failed (${response.status})`
+    )
   }
   return parseLeaderboard(html)
 }
@@ -639,12 +656,9 @@ const renderYear = (
       total + (day.time1 != null ? 1 : 0) + (day.time2 != null ? 1 : 0),
     0
   )
-  lines.push('<h1 align="center">', `  ${year} - ${stars} ⭐`, '</h1>')
+  lines.push('<h3 align="center">', `  ${year} - ${stars} ⭐`, '</h3>')
 
-  const knownDays = [
-    ...dayToSolutions.keys(),
-    ...leaderboard.keys(),
-  ]
+  const knownDays = [...dayToSolutions.keys(), ...leaderboard.keys()]
   if (!createAllDays && knownDays.length === 0) {
     console.log('Current year has no solutions!')
     return lines.join('\n')
@@ -662,7 +676,7 @@ const renderYear = (
     writeFileSync(imagePath, renderDayTile(dayLabel, languages, dayScores))
 
     const href = solutions[0] ?? 'None'
-    const imageSrc = `Media/${yearLabel}/${dayLabel}.png`
+    const imageSrc = path.relative(aocDir, imagePath).split(path.sep).join('/')
     const alt = `Day ${day} ${year}: ${dayStatus(dayScores)}`
     lines.push(
       `<a href="${href}">`,

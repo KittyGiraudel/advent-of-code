@@ -3,6 +3,6 @@ node_modules
 .venv
 *.log
 session.cookie
-AoCTiles/.aoc_tiles_cache
+src/tiles/.cache
 aoc-gitcrypt.key
 .type-coverage
