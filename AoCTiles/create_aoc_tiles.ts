@@ -650,12 +650,8 @@ const renderYear = (
     return lines.join('\n')
   }
   const maxDay = createAllDays ? 25 : Math.max(...knownDays)
-  const orderedDays = [...dayToSolutions.keys()].sort((left, right) => left - right)
-  for (let day = 1; day <= maxDay; day++) {
-    if (!orderedDays.includes(day)) orderedDays.push(day)
-  }
 
-  for (const day of orderedDays) {
+  for (let day = 1; day <= maxDay; day++) {
     const solutions = dayToSolutions.get(day) ?? []
     const dayScores = leaderboard.get(day) ?? null
     const languages = languagesFor(solutions)
