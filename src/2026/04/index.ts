@@ -34,10 +34,9 @@ function getCount(barcode: string) {
 }
 
 export const run = (input: string[], part2 = false) => {
-  if (!part2) return $.sum(input.map(barcode => getCount(barcode)))
+  if (!part2) return $.sum(input.map(getCount))
 
   const barcode = input.join('')
-  const maximum = barcode.length
 
   // I needed some guidance from AI to find a workable solution for part 2, but
   // I managed to write it myself, so I take that as a win.
@@ -53,7 +52,7 @@ export const run = (input: string[], part2 = false) => {
   // indices 1, 5, 9, 13, 17… must match; as well as all chars at indices 2, 6,
   // 10, 14, 18… and so on. If any sequence fails, then this length is ruled out
   // and we move on to the next.
-  a: for (let candidate = 1; candidate <= maximum; candidate++) {
+  a: for (let candidate = 1; candidate <= barcode.length; candidate++) {
     for (let startIndex = 0; startIndex < candidate; startIndex++) {
       if (!allEqualAtInterval(startIndex, candidate)) continue a
     }
@@ -64,7 +63,7 @@ export const run = (input: string[], part2 = false) => {
   function allEqualAtInterval(startIndex: number, interval: number) {
     let letter: string | null = null
 
-    for (let index = startIndex; index < maximum; index += interval) {
+    for (let index = startIndex; index < barcode.length; index += interval) {
       const actual = barcode[index]
       if (actual === '?') continue
       if (!letter) letter = actual
