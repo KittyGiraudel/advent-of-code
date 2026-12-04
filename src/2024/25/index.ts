@@ -11,15 +11,11 @@ export const run = (input: string[]) => {
   const keys = blocks
     .filter(isKey)
     .map(grid =>
-      grid.columns.map(
-        column => grid.height - column.findIndex(value => value === '#') - 1
-      )
+      grid.columns.map(column => grid.height - column.indexOf('#') - 1)
     )
   const locks = blocks
     .filter(isLock)
-    .map(grid =>
-      grid.columns.map(column => column.findIndex(value => value === '.') - 1)
-    )
+    .map(grid => grid.columns.map(column => column.indexOf('.') - 1))
 
   let total = 0
   for (const key of keys) {

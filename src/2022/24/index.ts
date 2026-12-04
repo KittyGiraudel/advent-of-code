@@ -59,7 +59,7 @@ const getGrids = (input: string[]) => {
   )
 }
 
-const findDoor = (row: string) => row.split('').findIndex(col => col === '.')
+const findDoor = (row: string) => row.split('').indexOf('.')
 
 type Node = {
   coords: Coords

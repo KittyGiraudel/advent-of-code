@@ -5,8 +5,7 @@ const isNotEmpty = (deck: Deck) => deck.length > 0
 
 const draw = (decks: [Deck, Deck]) => decks.map(deck => deck.shift()!)
 
-const getWinningIndex = (cards: number[]) =>
-  cards.findIndex(card => card === Math.max(...cards))
+const getWinningIndex = (cards: number[]) => cards.indexOf(Math.max(...cards))
 
 const serializeGame = (decks: [Deck, Deck]) =>
   decks.map(deck => deck.join(',')).join(';')

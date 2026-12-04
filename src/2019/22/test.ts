@@ -44,8 +44,5 @@ test('Day 22 — Sample', () => {
 test('Day 22 — Solutions', () => {
   const input = $.readInput(import.meta)
 
-  assert.strictEqual(
-    shuffle(input).findIndex(c => c === 2019),
-    6696
-  )
+  assert.strictEqual(shuffle(input).indexOf(2019), 6696)
 })

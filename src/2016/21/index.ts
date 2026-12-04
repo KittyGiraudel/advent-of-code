@@ -11,7 +11,7 @@ export const run = (steps: string[], init: string) =>
 
       if (step.startsWith('rotate based')) {
         const letter = step[step.length - 1]
-        const index = acc.findIndex(l => letter === l)
+        const index = acc.indexOf(letter)
         return $.rotate(acc, 1 + index + (index >= 4 ? 1 : 0))
       }
 
@@ -29,8 +29,8 @@ export const run = (steps: string[], init: string) =>
         const [la, lb] = $.match(step, /letter (\w)/g).map(a =>
           a.replace('letter ', '')
         )
-        const a = acc.findIndex(l => la === l)
-        const b = acc.findIndex(l => lb === l)
+        const a = acc.indexOf(la)
+        const b = acc.indexOf(lb)
         return $.swap(acc, a, b)
       }
 

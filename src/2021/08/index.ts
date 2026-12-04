@@ -92,9 +92,7 @@ export const decode = (line: string) => {
   // Finally, we can map each digit to a pattern, and figure out the resulting
   // number.
   return Number(
-    encodedDigits
-      .map(encodedDigit => values.findIndex(value => value === encodedDigit))
-      .join('')
+    encodedDigits.map(encodedDigit => values.indexOf(encodedDigit)).join('')
   )
 }
 

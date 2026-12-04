@@ -3,7 +3,6 @@ import $ from '../../helpers'
 type Spin = { type: 'SPIN'; value: number }
 type Exchange = { type: 'EXCHANGE'; value: number[] }
 type Partner = { type: 'PARTNER'; value: string[] }
-type Instruction = Spin | Exchange | Partner
 
 export const dance = (input: string[], size = 16, iterations = 1) => {
   const programs = $.range(size, 97).map(a => String.fromCharCode(a))
@@ -36,8 +35,8 @@ export const dance = (input: string[], size = 16, iterations = 1) => {
         ]
       }
       if (type === 'PARTNER') {
-        const a = programs.findIndex(p => p === value[0])
-        const b = programs.findIndex(p => p === value[1])
+        const a = programs.indexOf(value[0])
+        const b = programs.indexOf(value[1])
         ;[programs[a], programs[b]] = [programs[b], programs[a]]
       }
     })
