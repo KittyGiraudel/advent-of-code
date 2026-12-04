@@ -1,5 +1,3 @@
-type Path = string[]
-
 export const run = (input: string[], part2 = false) => {
   const start = part2 ? 'svr' : 'you'
   const end = 'out'
