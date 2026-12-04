@@ -1,6 +1,6 @@
 import test from 'node:test'
 
-const sample = `--- scanner 0 ---
+const _sample = `--- scanner 0 ---
 404,-588,-901
 528,-643,409
 -838,591,734

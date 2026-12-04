@@ -280,7 +280,7 @@ export class Intcode {
     return output
   }
 
-  execute(input: string) {
+  execute(_input: string) {
     return this
   }
 }

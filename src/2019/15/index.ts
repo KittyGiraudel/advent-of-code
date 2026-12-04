@@ -41,7 +41,7 @@ const padGrid = (grid: Grid<string>) => {
   return grid
 }
 
-const render = ({
+const _render = ({
   from,
   end,
 }: {

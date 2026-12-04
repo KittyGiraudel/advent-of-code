@@ -4,7 +4,7 @@ import $ from '../../helpers'
 import { run } from './'
 
 test('Day 15 — Sample', () => {
-  const sample1 = $.sample(
+  const _sample1 = $.sample(
     `
     ########
     #..O.O.#
@@ -45,7 +45,7 @@ test('Day 15 — Sample', () => {
     `,
     { delimiter: '\n\n' }
   ) as [string, string]
-  const sample3 = $.sample(
+  const _sample3 = $.sample(
     `
     #######
     #...#.#

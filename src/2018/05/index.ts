@@ -1,7 +1,7 @@
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('')
 
 const makeRegExp = (pairs: string[]) => new RegExp('(' + pairs.join('|') + ')')
-const GLOBAL_RE = makeRegExp(
+const _GLOBAL_RE = makeRegExp(
   ALPHABET.flatMap(letter => [
     letter + letter.toUpperCase(),
     letter.toUpperCase() + letter,

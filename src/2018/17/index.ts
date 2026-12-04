@@ -72,7 +72,7 @@ export const scan = (
   source: Coords = [0, 500]
 ): [number, number] => {
   const map = generateMap(input)
-  const [minRi, maxRi, minCi, maxCi] = $.boundaries(
+  const [minRi, maxRi, _minCi, maxCi] = $.boundaries(
     $.keys<Point>(map).map($.toCoords)
   )
   const grid = new $.Grid(

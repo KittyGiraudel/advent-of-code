@@ -22,7 +22,7 @@ export const run = (
   return grid
 }
 
-const test = (input: string) => {
+const _test = (input: string) => {
   const computer = new Intcode(input).run()
   const ping = (x: number, y: number) =>
     computer.reset().setInput([x, y]).run().getOutput<number>()

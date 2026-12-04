@@ -9,8 +9,8 @@ const levenshtein = (a: string, b: string) => {
   if (a.length === 0) return b.length
   if (b.length === 0) return a.length
 
-  const matrix = Array.from({ length: b.length + 1 }, (_, ri) =>
-    Array.from({ length: a.length + 1 }, (_, ci) => 0)
+  const matrix = Array.from({ length: b.length + 1 }, (_, _ri) =>
+    Array.from({ length: a.length + 1 }, (_, _ci) => 0)
   )
 
   for (let i = 0; i <= b.length; i++) matrix[i][0] = i

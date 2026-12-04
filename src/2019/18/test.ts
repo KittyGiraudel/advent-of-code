@@ -4,7 +4,7 @@ import $ from '../../helpers'
 import { run } from './'
 
 test('Day 18 — Sample', () => {
-  const sampleA = $.sample(`
+  const _sampleA = $.sample(`
   #########
   #b.A.@.a#
   #########

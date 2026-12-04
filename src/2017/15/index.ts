@@ -10,7 +10,7 @@ const gen = function* (init: number, factor: number, modulo = 1) {
   }
 }
 
-const tick = (generator: ReturnType<typeof gen>) =>
+const _tick = (generator: ReturnType<typeof gen>) =>
   $.toBin(generator.next().value).slice(-16)
 
 export const run = (

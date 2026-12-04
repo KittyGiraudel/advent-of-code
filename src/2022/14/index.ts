@@ -27,7 +27,7 @@ class Cave {
 
     // Compute the boundaries while considering the position of the source as
     // well.
-    const [minX, maxX, minY, maxY] = $.boundaries(walls.flat())
+    const [minX, maxX, _minY, maxY] = $.boundaries(walls.flat())
 
     // If the floor should be added (part 2), update the boundaries to reflect
     // the position of the floor, then add a block at the bottom left and bottom

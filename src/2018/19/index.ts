@@ -11,8 +11,8 @@ const OPCODES: Record<string, Operation> = {
   bani: (regs, [A, B, C]) => (regs[C] = regs[A] & B),
   borr: (regs, [A, B, C]) => (regs[C] = regs[A] | regs[B]),
   bori: (regs, [A, B, C]) => (regs[C] = regs[A] | B),
-  setr: (regs, [A, B, C]) => (regs[C] = regs[A]),
-  seti: (regs, [A, B, C]) => (regs[C] = A),
+  setr: (regs, [A, _B, C]) => (regs[C] = regs[A]),
+  seti: (regs, [A, _B, C]) => (regs[C] = A),
   gtir: (regs, [A, B, C]) => (regs[C] = +(A > regs[B])),
   gtri: (regs, [A, B, C]) => (regs[C] = +(regs[A] > B)),
   gtrr: (regs, [A, B, C]) => (regs[C] = +(regs[A] > regs[B])),
@@ -20,14 +20,13 @@ const OPCODES: Record<string, Operation> = {
   eqri: (regs, [A, B, C]) => (regs[C] = +(regs[A] === B)),
   eqrr: (regs, [A, B, C]) => (regs[C] = +(regs[A] === regs[B])),
 }
-type Opcode = keyof typeof OPCODES
 
 // I unfortunately couldn’t reverse-engineer the VM code to find out the
 // solution. Ultimately, I followed this explanation and adapted the final
 // Python code to get the result. It goes above my head to be honest.
 // https://nbviewer.org/github/mjpieters/adventofcode/blob/master/2018/Day%2019.ipynb
 // console.log(sumFactors(10_551_387))
-const sumFactors = (n: number) => {
+const _sumFactors = (n: number) => {
   const result: number[] = []
 
   for (let i = 1; i < n ** 0.5 + 1; i++)

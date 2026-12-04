@@ -26,7 +26,7 @@ const serializeFloor = (items: Floor) => {
 const toKey = (curr: State) =>
   curr.elevator + ':' + curr.floors.map(serializeFloor).join(',')
 
-const isValid = (item: string, index: number, items: string[]) =>
+const isValid = (item: string, _index: number, items: string[]) =>
   item.endsWith('G') || items.includes(item[0] + 'G')
 
 const unconcat = (a: string[], b: string[]) =>

@@ -6,7 +6,7 @@ import { paint } from './'
 test('Day 11 — Solutions', () => {
   const [input] = $.readInput(import.meta)
   const startOnBlack = paint(input, 0)
-  const startOnWhite = paint(input, 1)
+  const _startOnWhite = paint(input, 1)
 
   assert.strictEqual(Array.from(startOnBlack.keys()).length, 2160)
 })
