@@ -20,7 +20,7 @@ export const run = (input: string[], part2 = false) => {
       const index = numbers.indexOf(battery, leftmost)
 
       // Update our current state
-      joltage = String(battery)
+      joltage += String(battery)
       leftmost = index + 1
     }
 
