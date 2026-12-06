@@ -7,6 +7,7 @@ import chunk from './chunk'
 import column from './column'
 import combinations from './combinations'
 import countInString from './countInString'
+import deduceVector from './deduceVector'
 import dump from './dump'
 import edges from './edges'
 import frequency from './frequency'
@@ -69,6 +70,7 @@ export default {
   column,
   combinations,
   countInString,
+  deduceVector,
   dump,
   edges,
   frequency,
