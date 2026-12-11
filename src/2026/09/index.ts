@@ -93,10 +93,9 @@ function resolveGrid(grid: Grid<Anything>, expectedLength: number) {
     // - Multiple options, which we try independently — if they all cause the grid to become
     //   invalid *but one*, we know that one is correct
     grid.filterCoords(isUnknown).forEach(coords => {
+      if (setIfGuaranteed(grid, coords)) return
+
       const options = getOptionsForUnknown(grid, coords)
-
-      if (options.length === 1) return grid.set(coords, options[0])
-
       const checks = options.map(option => isOptionInvalid(grid, coords, option, expectedLength))
       const invalids = checks.filter(isInvalid => isInvalid)
 
@@ -150,19 +149,16 @@ function walkPipe(grid: Grid<Anything>, start: Coords) {
   return { hasLooped, visited }
 }
 
+// This is essentially semantically equivalent to the `resolveGuaranteed` function but in a more
+// performant way: it only follows a propagation until it stops impacting the rest of the grid
+// instead of processing the whole grid every time.
 function propagate(grid: Grid<Anything>, written: Coords) {
   const chain = [written]
   const queue = $.bordering(written).filter(coords => isUnknown(grid.get(coords)))
 
   while (queue.length) {
     const cell = queue.pop()
-    if (!cell || !isUnknown(grid.get(cell))) continue
-
-    const options = getOptionsForUnknown(grid, cell)
-    if (options.length !== 1) continue
-
-    const [option] = options
-    grid.set(cell, option)
+    if (!cell || !isUnknown(grid.get(cell)) || !setIfGuaranteed(grid, cell)) continue
 
     chain.push(cell)
     queue.push(...$.bordering(cell).filter(coords => isUnknown(grid.get(coords))))
@@ -175,6 +171,11 @@ function undo(grid: Grid<Anything>, cells: Coords[]) {
   cells.forEach(cell => grid.set(cell, UNKNOWN))
 }
 
+function setIfGuaranteed(grid: Grid<Anything>, cell: Coords) {
+  const options = getOptionsForUnknown(grid, cell)
+  return options.length === 1 ? (grid.set(cell, options[0]), true) : false
+}
+
 // This function determines whether applying the given option at the position of the given
 // unknown would return an invalid grid (a grid that would never be able to fully resolved as a
 // single looping pipe).
@@ -182,7 +183,7 @@ function undo(grid: Grid<Anything>, cells: Coords[]) {
 // To do so, it starts by setting the symbol at the position. Then, it propagates the change until
 // nothing else moves. It the walks the pipe to see if it’s valid. If the pipe has formed a looped
 // but its length doesn’t cover the expected length, it’s invalid. It resets the grid to what it
-// was before returning — this is to avoid expensive `grid.clone()`.
+// was before returning — this is to avoid expensive `grid.clone()` (250ms vs. 5s).
 function isOptionInvalid(grid: Grid<Anything>, coords: Coords, option: Symbol, expectedLength: number) {
   grid.set(coords, option)
 
@@ -194,15 +195,12 @@ function isOptionInvalid(grid: Grid<Anything>, coords: Coords, option: Symbol, e
   return hasLooped && visited.size !== expectedLength
 }
 
-function resolveGuarantees(grid: Grid<Anything>) {
+function resolveGuaranteed(grid: Grid<Anything>) {
   let settled = false
 
   while (settled = !settled) {
     grid.filterCoords(isUnknown).forEach((coords) => {
-      const options = getOptionsForUnknown(grid, coords)
-      if (options.length !== 1) return
-      grid.set(coords, options[0])
-      settled = false
+      if (setIfGuaranteed(grid, coords)) settled = false
     })
   }
 }
@@ -222,7 +220,7 @@ export const run = (input: string[], part2 = false) => {
 
   // We start by resolving unknowns (`.`) that have a single possible option. This is all that’s
   // required for part 1.
-  resolveGuarantees(grid)
+  resolveGuaranteed(grid)
 
   // For part 2, we resove the entire grid by finding unknowns (`.`) that have multiple possible
   // options. If all of them ends up causing the grid to be unsolvable *but one*, that means that
