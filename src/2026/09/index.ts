@@ -89,22 +89,21 @@ function resolveGrid(grid: Grid<Anything>, expectedLength: number) {
   // As long as there remains unknown cells (`.`), we keep iteratively resolving the grid
   while (grid.some(isUnknown)) {
     // We find all unknown cells (`.`). If it has:
-    // - A single option, we can just resolve it like we do for part 1
+    // - A single option, we can just set it
     // - Multiple options, which we try independently — if they all cause the grid to become
     //   invalid *but one*, we know that one is correct
     grid.filterCoords(isUnknown).forEach(coords => {
       const options = getOptionsForUnknown(grid, coords)
 
-      if (options.length === 1) return resolveGuarantees(grid.set(coords, options[0]))
+      if (options.length === 1) return grid.set(coords, options[0])
 
-      const checks = options.map(option => isoptionInvalid(grid, coords, option, expectedLength))
+      const checks = options.map(option => isOptionInvalid(grid, coords, option, expectedLength))
       const invalids = checks.filter(isInvalid => isInvalid)
 
       if (invalids.length === checks.length - 1) grid.set(coords, options[checks.indexOf(false)])
     })
   }
 }
-
 
 function isUnknown(value: Anything): value is Unknown {
   return value === UNKNOWN
@@ -184,7 +183,7 @@ function undo(grid: Grid<Anything>, cells: Coords[]) {
 // nothing else moves. It the walks the pipe to see if it’s valid. If the pipe has formed a looped
 // but its length doesn’t cover the expected length, it’s invalid. It resets the grid to what it
 // was before returning — this is to avoid expensive `grid.clone()`.
-function isoptionInvalid(grid: Grid<Anything>, coords: Coords, option: Symbol, expectedLength: number) {
+function isOptionInvalid(grid: Grid<Anything>, coords: Coords, option: Symbol, expectedLength: number) {
   grid.set(coords, option)
 
   const chain = propagate(grid, coords)
@@ -195,17 +194,15 @@ function isoptionInvalid(grid: Grid<Anything>, coords: Coords, option: Symbol, e
   return hasLooped && visited.size !== expectedLength
 }
 
-
 function resolveGuarantees(grid: Grid<Anything>) {
-  let score = 0
+  let settled = false
 
-  while (scoreGrid(grid) !== score) {
-    score = scoreGrid(grid)
-
-    grid.forEach((value, coords) => {
-      if (value !== UNKNOWN) return
+  while (settled = !settled) {
+    grid.filterCoords(isUnknown).forEach((coords) => {
       const options = getOptionsForUnknown(grid, coords)
-      if (options.length === 1) grid.set(coords, options[0])
+      if (options.length !== 1) return
+      grid.set(coords, options[0])
+      settled = false
     })
   }
 }
