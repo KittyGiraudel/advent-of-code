@@ -8,8 +8,6 @@ type SubGridState = {
   distanceMap: Record<Point, number>
 }
 
-const is = (a: Coords, b: Coords | null) => a[0] === b?.[0] && a[1] === b?.[1]
-
 const NEIGHBORING_VECTORS = $.bordering([0, 0])
 
 function getSubGridWallIndices(grid: Grid<string>) {
@@ -77,7 +75,7 @@ function solveIndividually(subGrids: SubGridState[]) {
     const search = $.search.bfs<{ steps: number; position: Coords }>({
       start: { steps: 0, position: robot },
       toKey: state => $.toPoint(state.position),
-      isGoal: state => is(state.position, shelter),
+      isGoal: state => $.areSameCoords(state.position, shelter),
       getNext: state =>
         $.bordering(state.position)
           .filter(neighbor => subGrid.get(neighbor) === '.')
@@ -100,7 +98,8 @@ function solveInParallel(subGrids: SubGridState[]) {
   const search = $.search.aStar<SearchState>({
     start: subGrids,
     toKey: state => state.map(grid => $.toPoint(grid.robot)).join(' '),
-    isGoal: state => state.every(grid => is(grid.robot, grid.shelter)),
+    isGoal: state =>
+      state.every(grid => $.areSameCoords(grid.robot, grid.shelter)),
     heuristic: state =>
       Math.max(...state.map(grid => grid.distanceMap[$.toPoint(grid.robot)])),
     getCost: () => 1,

@@ -39,8 +39,6 @@ const checkTurns = (
   return { validLeft, validRight }
 }
 
-const is = (a: Coords, b: Coords) => a[0] === b[0] && a[1] === b[1]
-
 export const run = (input: string[], part2 = false) => {
   const grid = $.Grid.fromRows(input, Number)
   const startCoords: Coords = [0, 0]
@@ -54,7 +52,7 @@ export const run = (input: string[], part2 = false) => {
     start,
     toKey,
     heuristic: curr => $.manhattan(curr.position, endCoords),
-    isGoal: curr => is(curr.position, endCoords),
+    isGoal: curr => $.areSameCoords(curr.position, endCoords),
     getCost: (_, next) => grid.get(next.position),
     getNext: curr => {
       const states: State[] = []
@@ -79,7 +77,10 @@ export const run = (input: string[], part2 = false) => {
 
       if (curr.streak < maxStraight) states.push(straightMove)
       if (!part2) states.push(leftMove, rightMove)
-      else if (curr.streak >= 4 || is(curr.position, startCoords)) {
+      else if (
+        curr.streak >= 4 ||
+        $.areSameCoords(curr.position, startCoords)
+      ) {
         const { validLeft, validRight } = checkTurns(
           curr,
           grid.width,

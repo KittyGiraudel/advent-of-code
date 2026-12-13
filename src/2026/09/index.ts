@@ -1,6 +1,6 @@
 import $ from '../../helpers'
-import Grid from '../../helpers/Grid'
-import { Coords, Point } from '../../types'
+import type Grid from '../../helpers/Grid'
+import type { Coords, Point } from '../../types'
 
 // I’ve decided to remap the default characters to unicode box drawing characters to make it easier
 // on the eyes in the terminal.
@@ -9,17 +9,17 @@ const WALL = '#'
 const UNKNOWN = '.'
 const FULL_SYMBOLS = [...SYMBOLS, UNKNOWN, WALL] as const
 
-type Symbol = typeof SYMBOLS[number]
+type Symbol = (typeof SYMBOLS)[number]
 type Unknown = typeof UNKNOWN
-type Anything = typeof FULL_SYMBOLS[number]
+type Anything = (typeof FULL_SYMBOLS)[number]
 
 const SYMBOL_REMAPPING: Record<string, Anything> = {
   '|': '│',
   '-': '─',
-  'F': '┌',
+  F: '┌',
   '7': '┐',
-  'L': '└',
-  'J': '┘',
+  L: '└',
+  J: '┘',
   '.': '.',
   '#': '#',
 }
@@ -32,12 +32,12 @@ const SYMBOL_SCORES: Record<Anything, number> = {
   '└': 11,
   '┘': 13,
   '#': 0,
-  '.': 0
+  '.': 0,
 }
 
 // This map is used to determine whether the neighbor on a given side is connected to the current
 // cell. For instance, the northern neighbor (N) is connected if it is │, ┌, or ┐.
-const CONNECTORS: Record<'N'|'E'|'S'|'W', Set<Anything>> = {
+const CONNECTORS: Record<'N' | 'E' | 'S' | 'W', Set<Anything>> = {
   N: new Set<Anything>(['│', '┌', '┐']),
   E: new Set<Anything>(['─', '┐', '┘']),
   S: new Set<Anything>(['│', '└', '┘']),
@@ -47,7 +47,7 @@ const CONNECTORS: Record<'N'|'E'|'S'|'W', Set<Anything>> = {
 // This map is somewhat the opposite to the previous one: it’s used to determine which symbols can
 // no longer be possible *if* the neighbor on a given side is connected. For instance, if the
 // northern neighbor (N) is connected, then the current cell can no longer be ─, ┌ or ┐.
-const DISCONNECTORS: Record<'N'|'E'|'S'|'W', Set<Anything>> = {
+const DISCONNECTORS: Record<'N' | 'E' | 'S' | 'W', Set<Anything>> = {
   N: new Set<Anything>(['─', '┌', '┐']),
   E: new Set<Anything>(['│', '┐', '┘']),
   S: new Set<Anything>(['─', '└', '┘']),
@@ -70,10 +70,14 @@ function getOptionsForUnknown(grid: Grid<Anything>, coords: Coords) {
   const connectsE = CONNECTORS.E.has(E)
   const connectsW = CONNECTORS.W.has(W)
 
-  if (N !== UNKNOWN) options = options.difference(connectsN ? DISCONNECTORS.N : CONNECTORS.S)
-  if (S !== UNKNOWN) options = options.difference(connectsS ? DISCONNECTORS.S : CONNECTORS.N)
-  if (W !== UNKNOWN) options = options.difference(connectsW ? DISCONNECTORS.W : CONNECTORS.E)
-  if (E !== UNKNOWN) options = options.difference(connectsE ? DISCONNECTORS.E : CONNECTORS.W)
+  if (N !== UNKNOWN)
+    options = options.difference(connectsN ? DISCONNECTORS.N : CONNECTORS.S)
+  if (S !== UNKNOWN)
+    options = options.difference(connectsS ? DISCONNECTORS.S : CONNECTORS.N)
+  if (W !== UNKNOWN)
+    options = options.difference(connectsW ? DISCONNECTORS.W : CONNECTORS.E)
+  if (E !== UNKNOWN)
+    options = options.difference(connectsE ? DISCONNECTORS.E : CONNECTORS.W)
 
   if (connectsE && connectsW) options = options.intersection(new Set('─'))
   if (connectsN && connectsS) options = options.intersection(new Set('│'))
@@ -96,10 +100,13 @@ function resolveGrid(grid: Grid<Anything>, expectedLength: number) {
       if (setIfGuaranteed(grid, coords)) return
 
       const options = getOptionsForUnknown(grid, coords)
-      const checks = options.map(option => isOptionInvalid(grid, coords, option, expectedLength))
+      const checks = options.map(option =>
+        isOptionInvalid(grid, coords, option, expectedLength)
+      )
       const invalids = checks.filter(isInvalid => isInvalid)
 
-      if (invalids.length === checks.length - 1) grid.set(coords, options[checks.indexOf(false)])
+      if (invalids.length === checks.length - 1)
+        grid.set(coords, options[checks.indexOf(false)])
     })
   }
 }
@@ -119,28 +126,26 @@ function getEdges(value: Anything, position: Coords) {
   return []
 }
 
-const is = (a: Coords, b: Coords | null) => a[0] === b?.[0] && a[1] === b?.[1]
-
 // This function walks a given pipe sequentially and returns both a set of visited points, and
 // whether or not the pipe formed a complete loop.
 function walkPipe(grid: Grid<Anything>, start: Coords) {
   let curr = start
   let prev: Coords | null = null
-  let visited = new Set<Point>([$.toPoint(start)])
+  const visited = new Set<Point>([$.toPoint(start)])
   let hasLooped = false
 
   while (true) {
     const edges = getEdges(grid.get(curr), curr)
     if (!edges) break
 
-    const [next] = edges.filter(edge => !is(edge, prev))
+    const [next] = edges.filter(edge => !$.areSameCoords(edge, prev))
     if (!next) break
 
     prev = curr
     curr = next
     visited.add($.toPoint(next))
 
-    if (is(next, start)) {
+    if ($.areSameCoords(next, start)) {
       hasLooped = true
       break
     }
@@ -154,14 +159,19 @@ function walkPipe(grid: Grid<Anything>, start: Coords) {
 // instead of processing the whole grid every time.
 function propagate(grid: Grid<Anything>, written: Coords) {
   const chain = [written]
-  const queue = $.bordering(written).filter(coords => isUnknown(grid.get(coords)))
+  const queue = $.bordering(written).filter(coords =>
+    isUnknown(grid.get(coords))
+  )
 
   while (queue.length) {
     const cell = queue.pop()
-    if (!cell || !isUnknown(grid.get(cell)) || !setIfGuaranteed(grid, cell)) continue
+    if (!cell || !isUnknown(grid.get(cell)) || !setIfGuaranteed(grid, cell))
+      continue
 
     chain.push(cell)
-    queue.push(...$.bordering(cell).filter(coords => isUnknown(grid.get(coords))))
+    queue.push(
+      ...$.bordering(cell).filter(coords => isUnknown(grid.get(coords)))
+    )
   }
 
   return chain
@@ -184,7 +194,12 @@ function setIfGuaranteed(grid: Grid<Anything>, cell: Coords) {
 // nothing else moves. It the walks the pipe to see if it’s valid. If the pipe has formed a looped
 // but its length doesn’t cover the expected length, it’s invalid. It resets the grid to what it
 // was before returning — this is to avoid expensive `grid.clone()` (250ms vs. 5s).
-function isOptionInvalid(grid: Grid<Anything>, coords: Coords, option: Symbol, expectedLength: number) {
+function isOptionInvalid(
+  grid: Grid<Anything>,
+  coords: Coords,
+  option: Symbol,
+  expectedLength: number
+) {
   grid.set(coords, option)
 
   const chain = propagate(grid, coords)
@@ -198,8 +213,8 @@ function isOptionInvalid(grid: Grid<Anything>, coords: Coords, option: Symbol, e
 function resolveGuaranteed(grid: Grid<Anything>) {
   let settled = false
 
-  while (settled = !settled) {
-    grid.filterCoords(isUnknown).forEach((coords) => {
+  while ((settled = !settled)) {
+    grid.filterCoords(isUnknown).forEach(coords => {
       if (setIfGuaranteed(grid, coords)) settled = false
     })
   }
@@ -215,8 +230,12 @@ function scoreGrid(grid: Grid<Anything>) {
 }
 
 export const run = (input: string[], part2 = false) => {
-  const grid = $.Grid.fromRows<Anything>(input, (value) => (SYMBOL_REMAPPING[value as Anything]))
-  const expectedLength = grid.width * grid.height - grid.count((item) => item === WALL)
+  const grid = $.Grid.fromRows<Anything>(
+    input,
+    value => SYMBOL_REMAPPING[value as Anything]
+  )
+  const expectedLength =
+    grid.width * grid.height - grid.count(item => item === WALL)
 
   // We start by resolving unknowns (`.`) that have a single possible option. This is all that’s
   // required for part 1.

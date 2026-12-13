@@ -24,24 +24,19 @@ function buildGraph(input: string[]) {
   return graph
 }
 
-function getCenterNode(graph: Graph) {
-  const candidate: [string | null, number] = [null, Infinity]
+function getCenterNode(graph: Graph, corners: string[], distances: Distances) {
+  const cornerDistances = corners.map(corner => distances[corner])
 
   for (const key in graph) {
-    const field = getDistanceField(graph, key)
-    const max = Math.max(...Object.values(field))
-
-    if (!candidate[0] || max < candidate[1]) {
-      candidate[0] = key
-      candidate[1] = max
-    }
+    if (
+      cornerDistances
+        .map(corner => corner[key])
+        .every((distance, _, array) => distance === array[0])
+    )
+      return +key
   }
 
-  if (candidate[0] === null) {
-    throw new Error('Could not find a center node.')
-  }
-
-  return +candidate[0]
+  throw new Error('Could not find a center node.')
 }
 
 function getDistanceField(graph: Graph, node: string) {
@@ -145,12 +140,13 @@ export const run = (
 ) => {
   const graph: Record<string, string[]> = buildGraph(input)
 
-  if (!part2) {
-    return getCenterNode(graph)
-  }
-
   const corners = getCorners(graph)
   const distances = mapOutCornerDistances(graph, corners)
+
+  if (!part2) {
+    return getCenterNode(graph, corners, distances)
+  }
+
   const [c1, c2] = getCornerPair(distances, corners)
   const coordinates = mapOutCoordinates(graph, distances, [c1, c2])
 

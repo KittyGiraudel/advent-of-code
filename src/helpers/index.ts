@@ -1,4 +1,5 @@
 import applyVector from './applyVector'
+import areSameCoords from './areSameCoords'
 import array from './array'
 import average from './average'
 import binarySearch from './binarySearch'
@@ -61,6 +62,7 @@ import zip from './zip'
 
 export default {
   applyVector,
+  areSameCoords,
   array,
   average,
   binarySearch,
