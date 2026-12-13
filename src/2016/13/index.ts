@@ -1,5 +1,5 @@
 import $ from '../../helpers'
-import type { Coords, Point } from '../../types'
+import type { Coords } from '../../types'
 
 const isOpenSpace =
   (n: number) =>
@@ -15,15 +15,15 @@ const isOpenSpace =
 
 export const run = (end: Coords, n: number, part2 = false) => {
   const start: Coords = [1, 1]
-  const { graph, getPath } = $.search.bfs({
+  const { costs, getPath } = $.search.bfs({
     start,
     getNext: curr => $.bordering(curr).filter(isOpenSpace(n)),
     isGoal: ([ri, ci]) => ri === end[0] && ci === end[1],
   })
 
-  const coords = $.keys<Point>(graph).map($.toCoords)
-
+  // The goal is farther than 50 steps, so stopping there still visits every
+  // cell within the limit. `costs` is that distance.
   return part2
-    ? coords.filter(coords => getPath(start, coords).length <= 50).length
+    ? Object.values(costs).filter(distance => distance <= 50).length
     : getPath().length
 }

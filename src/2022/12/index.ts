@@ -27,12 +27,16 @@ const parse = (input: string[]) => {
 }
 
 const getNext =
-  (grid: Grid<number>) =>
+  (grid: Grid<number>, backward = false) =>
   ({ position, elevation }: Node) =>
     $.bordering(position)
       .filter(position => grid.get(position))
       .map(position => ({ position, elevation: grid.get(position) }))
-      .filter((next: Node) => next.elevation - elevation <= 1)
+      .filter((next: Node) =>
+        backward
+          ? elevation - next.elevation <= 1
+          : next.elevation - elevation <= 1
+      )
 
 const getPathLength = (grid: Grid<number>, start: Node, end: Node) => {
   const { graph, getPath } = $.search.bfs({
@@ -57,11 +61,16 @@ export const findPath = (input: string[]) => {
 
 export const findShortestPath = (input: string[]) => {
   const { grid, end } = parse(input)
+  const { costs } = $.search.bfs({
+    start: end,
+    toKey: curr => $.toPoint(curr.position),
+    getNext: getNext(grid, true),
+  })
 
   return grid.reduce(
     (min, elevation, position) =>
       elevation === 'a'.charCodeAt(0)
-        ? Math.min(min, getPathLength(grid, { position, elevation }, end))
+        ? Math.min(min, costs[$.toPoint(position)] ?? Number.POSITIVE_INFINITY)
         : min,
     Number.POSITIVE_INFINITY
   )

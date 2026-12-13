@@ -7,7 +7,6 @@ const DIRECTIONS = [1, 4, 2, 3]
 type Node = {
   position: Coords
   program: Intcode
-  minutes?: number
 }
 
 const addProgramCopy = (curr: Node) => (next: Node, index: number) =>
@@ -63,28 +62,17 @@ const _render = ({
 
 export const getOxygenDuration = (input: string) => {
   const { graph, end } = discover(input)
-  let maxMinutes = 0
 
   if (!end) {
     throw new Error('Could not find end node')
   }
 
-  $.search.bfs({
-    start: { position: end.position, minutes: 0 },
-    toKey: curr => $.toPoint(curr.position),
-    getNext: curr => {
-      // If the position does not appear in the graph, it means it’s a wall and
-      // should therefore not continue any further.
-      if (!($.toPoint(curr.position) in graph)) return []
-
-      maxMinutes = Math.max(curr.minutes, maxMinutes)
-
-      return $.bordering(curr.position).map(position => ({
-        position,
-        minutes: curr.minutes + 1,
-      }))
-    },
+  const { costs } = $.search.bfs({
+    start: end.position,
+    toKey: $.toPoint,
+    getNext: position =>
+      $.bordering(position).filter(next => $.toPoint(next) in graph),
   })
 
-  return maxMinutes
+  return Math.max(...Object.values(costs))
 }

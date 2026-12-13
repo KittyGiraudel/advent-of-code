@@ -39,22 +39,6 @@ function getCenterNode(graph: Graph, corners: string[], distances: Distances) {
   throw new Error('Could not find a center node.')
 }
 
-function getDistanceField(graph: Graph, node: string) {
-  const frontier = [node]
-  const distance = { [node]: 0 }
-
-  while (frontier.length) {
-    const curr = frontier.pop()!
-    for (const next of graph[curr])
-      if (!(next in distance)) {
-        frontier.unshift(next)
-        distance[next] = 1 + distance[curr]
-      }
-  }
-
-  return distance
-}
-
 function getActualFirstCoordinates(
   target: Target
 ): Record<'1' | '2' | '3', Coords> {
@@ -85,7 +69,13 @@ function getCornerPair(distances: Distances, corners: string[]) {
 
 function mapOutCornerDistances(graph: Graph, corners: string[]) {
   const distances: Distances = {}
-  for (const key of corners) distances[key] = getDistanceField(graph, key)
+
+  for (const key of corners)
+    distances[key] = $.search.bfs({
+      start: key,
+      getNext: curr => graph[curr],
+    }).costs
+
   return distances
 }
 

@@ -24,24 +24,11 @@ function getSubGridWallIndices(grid: Grid<string>) {
 }
 
 function getDistanceMapToShelter(grid: Grid<string>, shelter: Coords) {
-  const frontier = [shelter]
-  const distance: Record<Point, number> = { [$.toPoint(shelter)]: 0 }
-
-  while (frontier.length) {
-    const curr = frontier.pop()!
-
-    $.bordering(curr)
-      .filter(neighbor => grid.get(neighbor) === '.')
-      .forEach(next => {
-        const nextPoint = $.toPoint(next)
-        if (!(nextPoint in distance)) {
-          frontier.unshift(next)
-          distance[nextPoint] = 1 + distance[$.toPoint(curr)]
-        }
-      })
-  }
-
-  return distance
+  return $.search.bfs({
+    start: shelter,
+    toKey: $.toPoint,
+    getNext: curr => $.bordering(curr).filter(next => grid.get(next) === '.'),
+  }).costs
 }
 
 function getSubGrids(grid: Grid<string>) {

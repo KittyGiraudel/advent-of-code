@@ -69,6 +69,9 @@ const _core = <T>(
  * - Find paths from one node to all other nodes, or from all nodes to one node.
  * - Measure distances from one node to all other nodes.
  *
+ * Note: this helper also returns `costs` which can be useful to get a map that
+ *       records every node’s distance to the start node.
+ *
  * Ref: https://www.redblobgames.com/pathfinding/a-star/introduction.html#breadth-first-search
  * Ref: https://www.redblobgames.com/pathfinding/tower-defense/
  */
@@ -78,14 +81,19 @@ export const bfs = <T>({
   isGoal,
   toKey = DEFAULT_OPTIONS.toKey,
   emptyAfterGoal = DEFAULT_OPTIONS.emptyAfterGoal,
-}: SearchOptions<T>): SearchOutput<T> => {
+}: SearchOptions<T>): SearchOutputWithCosts<T> => {
   const frontier: T[] = [start]
-  const graph: SearchOutput<T>['graph'] = { [toKey(start)]: null }
+  const startKey = toKey(start)
+  const graph: SearchGraph = { [startKey]: null }
+  const costs: SearchCosts = { [startKey]: 0 }
 
   const handler = (curr: T) => (next: T) => {
-    if (!(toKey(next) in graph)) {
+    const nextKey = toKey(next)
+    if (!(nextKey in graph)) {
+      const currKey = toKey(curr)
       frontier.unshift(next)
-      graph[toKey(next)] = toKey(curr)
+      graph[nextKey] = currKey
+      costs[nextKey] = costs[currKey] + 1
     }
   }
 
@@ -94,6 +102,7 @@ export const bfs = <T>({
   return {
     end,
     graph,
+    costs,
     getPath: (a?: T, b?: T) =>
       getPath(graph, toKey(a ?? start), b ? toKey(b) : end ? toKey(end) : null),
   }

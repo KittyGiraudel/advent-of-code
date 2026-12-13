@@ -17,22 +17,11 @@ export const releasePressure = (input: string[]) => {
     return { ...acc, [name]: valve }
   }, {})
 
-  const getDistances = (startName: string) => {
-    const walk = (
-      acc: Record<string, number>,
-      { name, steps }: { name: string; steps: number }
-    ): Record<string, number> => {
-      if (name in acc && acc[name] <= steps) return acc
-      acc[name] = steps
-
-      return map[name].tunnels.reduce<Record<string, number>>(
-        (acc, name) => walk(acc, { name, steps: steps + 1 }),
-        acc
-      )
-    }
-
-    return walk({}, { name: startName, steps: 0 })
-  }
+  const getDistances = (startName: string) =>
+    $.search.bfs({
+      start: startName,
+      getNext: name => map[name].tunnels,
+    }).costs
 
   const distanceMap = Object.keys(map).reduce(
     (acc, name) => ({ ...acc, [name]: getDistances(name) }),
