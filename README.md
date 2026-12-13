@@ -35,7 +35,7 @@ npm run tiles
 
 <!-- AOC TILES BEGIN -->
 <h3 align="center">
-  2026 - 15 ⭐
+  2026 - 17 ⭐
 </h3>
 <a href="src/2026/01/index.ts">
   <img src="src/tiles/images/2026/01.png" alt="Day 1 2026: Complete" width="161px">
@@ -55,7 +55,7 @@ npm run tiles
 <a href="src/2026/06/index.ts">
   <img src="src/tiles/images/2026/06.png" alt="Day 6 2026: Complete" width="161px">
 </a>
-<a href="None">
+<a href="src/2026/07/index.ts">
   <img src="src/tiles/images/2026/07.png" alt="Day 7 2026: Partially complete" width="161px">
 </a>
 <a href="None">
@@ -63,6 +63,9 @@ npm run tiles
 </a>
 <a href="src/2026/09/index.ts">
   <img src="src/tiles/images/2026/09.png" alt="Day 9 2026: Complete" width="161px">
+</a>
+<a href="src/2026/10/index.ts">
+  <img src="src/tiles/images/2026/10.png" alt="Day 10 2026: Complete" width="161px">
 </a>
 <h3 align="center">
   2025 - 24 ⭐
@@ -169,7 +172,7 @@ npm run tiles
 <a href="src/2024/21/index.ts">
   <img src="src/tiles/images/2024/21.png" alt="Day 21 2024: Complete" width="161px">
 </a>
-<a href="None">
+<a href="src/2024/22/index.ts">
   <img src="src/tiles/images/2024/22.png" alt="Day 22 2024: Complete" width="161px">
 </a>
 <a href="src/2024/23/index.ts">
